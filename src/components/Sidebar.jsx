@@ -24,9 +24,27 @@ export default function Sidebar() {
         </NavLink>
 
         {(userRole === 'ADMIN' || userRole === 'STAFF') && (
-          <NavLink to="/admin" className={linkClass}>
-            Admin / Staff
-          </NavLink>
+          <div className="pt-3 mt-3 border-t border-slate-200 space-y-1.5">
+            <p className="px-4 text-xs font-semibold uppercase tracking-wider text-slate-400">
+              Operations
+            </p>
+            {userRole === 'ADMIN' && (
+              <>
+                <NavLink to="/admin" end className={linkClass}>
+                  Admin Dashboard
+                </NavLink>
+                <NavLink to="/admin/slots" className={linkClass}>
+                  Manage Slots
+                </NavLink>
+              </>
+            )}
+            <NavLink to="/staff" end className={linkClass}>
+              Staff Dashboard
+            </NavLink>
+            <NavLink to="/staff/entry-exit" className={linkClass}>
+              Vehicle Entry / Exit
+            </NavLink>
+          </div>
         )}
       </nav>
     </aside>
