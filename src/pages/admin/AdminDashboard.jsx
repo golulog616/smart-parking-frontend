@@ -111,7 +111,7 @@ export default function AdminDashboard() {
           </span>
           <span className="flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block" />
-            Maintenance: {slots.filter((s) => s.status === 'MAINTENANCE').length}
+            Maintenance: {slots.filter((s) => s.status === 'OUT_OF_SERVICE').length}
           </span>
         </div>
       </div>

@@ -1,10 +1,10 @@
-import { useState } from 'react';
+import { useState } from "react";
 import {
   getSlots,
   saveSlots,
   getLocations,
   getBookings,
-} from '../../data/mockParkingData';
+} from "../../data/mockParkingData";
 
 export default function ManageSlots() {
   const [slots, setSlots] = useState(() => getSlots());
@@ -12,25 +12,25 @@ export default function ManageSlots() {
   const [bookings] = useState(() => getBookings());
 
   const [showAddForm, setShowAddForm] = useState(false);
-  const [slotNumber, setSlotNumber] = useState('');
-  const [locationId, setLocationId] = useState(locations[0]?.id || '');
-  const [initialStatus, setInitialStatus] = useState('AVAILABLE');
-  const [slotType, setSlotType] = useState('4-Wheeler');
-  const [formError, setFormError] = useState('');
+  const [slotNumber, setSlotNumber] = useState("");
+  const [locationId, setLocationId] = useState(locations[0]?.id || "");
+  const [initialStatus, setInitialStatus] = useState("AVAILABLE");
+  const [slotType, setSlotType] = useState("4-Wheeler");
+  const [formError, setFormError] = useState("");
   const [feedback, setFeedback] = useState(null);
 
   const [editingSlotId, setEditingSlotId] = useState(null);
   const [editForm, setEditForm] = useState({
-    slotNumber: '',
-    locationId: '',
-    type: '4-Wheeler',
+    slotNumber: "",
+    locationId: "",
+    type: "4-Wheeler",
   });
 
   const isSlotLockedByBooking = (slotNum) => {
     return bookings.some(
       (b) =>
         b.slotNumber.toUpperCase() === slotNum.toUpperCase() &&
-        ['CONFIRMED', 'ACTIVE', 'PAYMENT_PENDING'].includes(b.status)
+        ["CONFIRMED", "ACTIVE", "PAYMENT_PENDING"].includes(b.status),
     );
   };
 
@@ -41,15 +41,15 @@ export default function ManageSlots() {
 
   const handleAddSlot = (e) => {
     e.preventDefault();
-    setFormError('');
+    setFormError("");
 
     const cleanSlot = slotNumber.trim().toUpperCase();
     if (!cleanSlot) {
-      setFormError('Slot Number is required (e.g., A06).');
+      setFormError("Slot Number is required (e.g., A06).");
       return;
     }
     if (!/^[A-Z0-9-]{2,10}$/.test(cleanSlot)) {
-      setFormError('Use 2-10 alphanumeric characters (e.g., A06, B-12).');
+      setFormError("Use 2-10 alphanumeric characters (e.g., A06, B-12).");
       return;
     }
     if (slots.some((s) => s.slotNumber.toUpperCase() === cleanSlot)) {
@@ -71,17 +71,17 @@ export default function ManageSlots() {
     setSlots(updated);
     saveSlots(updated);
 
-    setSlotNumber('');
-    setInitialStatus('AVAILABLE');
+    setSlotNumber("");
+    setInitialStatus("AVAILABLE");
     setShowAddForm(false);
-    showMessage('success', `Slot ${cleanSlot} added successfully.`);
+    showMessage("success", `Slot ${cleanSlot} added successfully.`);
   };
 
   const startEdit = (slot) => {
-    if (isSlotLockedByBooking(slot.slotNumber) || slot.status === 'OCCUPIED') {
+    if (isSlotLockedByBooking(slot.slotNumber) || slot.status === "OCCUPIED") {
       showMessage(
-        'error',
-        `Slot ${slot.slotNumber} is currently in an active booking/session and cannot be edited.`
+        "error",
+        `Slot ${slot.slotNumber} is currently in an active booking/session and cannot be edited.`,
       );
       return;
     }
@@ -96,15 +96,15 @@ export default function ManageSlots() {
   const handleSaveEdit = (slotId) => {
     const cleanSlot = editForm.slotNumber.trim().toUpperCase();
     if (!cleanSlot) {
-      showMessage('error', 'Slot number cannot be empty.');
+      showMessage("error", "Slot number cannot be empty.");
       return;
     }
     if (
       slots.some(
-        (s) => s.id !== slotId && s.slotNumber.toUpperCase() === cleanSlot
+        (s) => s.id !== slotId && s.slotNumber.toUpperCase() === cleanSlot,
       )
     ) {
-      showMessage('error', `Slot "${cleanSlot}" already exists.`);
+      showMessage("error", `Slot "${cleanSlot}" already exists.`);
       return;
     }
 
@@ -118,34 +118,34 @@ export default function ManageSlots() {
             locationName: selectedLoc.name,
             type: editForm.type,
           }
-        : s
+        : s,
     );
     setSlots(updated);
     saveSlots(updated);
     setEditingSlotId(null);
-    showMessage('success', `Slot ${cleanSlot} updated.`);
+    showMessage("success", `Slot ${cleanSlot} updated.`);
   };
 
   const handleStatusChange = (slot, newStatus) => {
     if (isSlotLockedByBooking(slot.slotNumber)) {
       showMessage(
-        'error',
-        `Cannot manually change status of ${slot.slotNumber}: linked to an active or pending-payment booking.`
+        "error",
+        `Cannot manually change status of ${slot.slotNumber}: linked to an active or pending-payment booking.`,
       );
       return;
     }
 
     const updated = slots.map((s) =>
-      s.id === slot.id ? { ...s, status: newStatus } : s
+      s.id === slot.id ? { ...s, status: newStatus } : s,
     );
     setSlots(updated);
     saveSlots(updated);
     showMessage(
-      'success',
-      `Status for ${slot.slotNumber} changed to ${newStatus}.`
+      "success",
+      `Status for ${slot.slotNumber} changed to ${newStatus}.`,
     );
   };
-    return (
+  return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
@@ -153,26 +153,27 @@ export default function ManageSlots() {
             Manage Parking Slots
           </h1>
           <p className="text-sm text-slate-500">
-            Add new slots, edit eligible slot details, and update availability status
+            Add new slots, edit eligible slot details, and update availability
+            status
           </p>
         </div>
         <button
           onClick={() => {
             setShowAddForm(!showAddForm);
-            setFormError('');
+            setFormError("");
           }}
           className="bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded-md cursor-pointer transition"
         >
-          {showAddForm ? 'Close Form' : '+ Add New Slot'}
+          {showAddForm ? "Close Form" : "+ Add New Slot"}
         </button>
       </div>
 
       {feedback && (
         <div
           className={`p-3.5 rounded-md text-sm font-medium border ${
-            feedback.type === 'error'
-              ? 'bg-red-50 text-red-700 border-red-200'
-              : 'bg-emerald-50 text-emerald-700 border-emerald-200'
+            feedback.type === "error"
+              ? "bg-red-50 text-red-700 border-red-200"
+              : "bg-emerald-50 text-emerald-700 border-emerald-200"
           }`}
         >
           {feedback.text}
@@ -242,8 +243,8 @@ export default function ManageSlots() {
                 className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
               >
                 <option value="AVAILABLE">AVAILABLE</option>
-                <option value="MAINTENANCE">MAINTENANCE</option>
-                <option value="RESERVED">RESERVED</option>
+                <option value="OUT_OF_SERVICE">OUT_OF_SERVICE</option>
+                <option value="HELD">HELD</option>
               </select>
             </div>
           </div>
@@ -290,7 +291,10 @@ export default function ManageSlots() {
                           type="text"
                           value={editForm.slotNumber}
                           onChange={(e) =>
-                            setEditForm({ ...editForm, slotNumber: e.target.value })
+                            setEditForm({
+                              ...editForm,
+                              slotNumber: e.target.value,
+                            })
                           }
                           className="w-24 border border-slate-300 rounded px-2 py-1 text-sm"
                         />
@@ -303,7 +307,10 @@ export default function ManageSlots() {
                         <select
                           value={editForm.locationId}
                           onChange={(e) =>
-                            setEditForm({ ...editForm, locationId: e.target.value })
+                            setEditForm({
+                              ...editForm,
+                              locationId: e.target.value,
+                            })
                           }
                           className="border border-slate-300 rounded px-2 py-1 text-sm bg-white"
                         >
@@ -336,13 +343,13 @@ export default function ManageSlots() {
                     <td className="py-3 px-4">
                       <span
                         className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-medium ${
-                          slot.status === 'AVAILABLE'
-                            ? 'bg-emerald-100 text-emerald-700'
-                            : slot.status === 'OCCUPIED'
-                            ? 'bg-red-100 text-red-700'
-                            : slot.status === 'RESERVED'
-                            ? 'bg-blue-100 text-blue-700'
-                            : 'bg-amber-100 text-amber-700'
+                          slot.status === "AVAILABLE"
+                            ? "bg-emerald-100 text-emerald-700"
+                            : slot.status === "OCCUPIED"
+                              ? "bg-red-100 text-red-700"
+                              : slot.status === "HELD"
+                                ? "bg-blue-100 text-blue-700"
+                                : "bg-amber-100 text-amber-700"
                         }`}
                       >
                         {slot.status}
@@ -357,13 +364,15 @@ export default function ManageSlots() {
                       <select
                         value={slot.status}
                         disabled={locked}
-                        onChange={(e) => handleStatusChange(slot, e.target.value)}
+                        onChange={(e) =>
+                          handleStatusChange(slot, e.target.value)
+                        }
                         className="border border-slate-300 rounded px-2 py-1 text-xs bg-white disabled:opacity-50"
                       >
                         <option value="AVAILABLE">AVAILABLE</option>
                         <option value="OCCUPIED">OCCUPIED</option>
-                        <option value="RESERVED">RESERVED</option>
-                        <option value="MAINTENANCE">MAINTENANCE</option>
+                        <option value="HELD">HELD</option>
+                        <option value="OUT_OF_SERVICE">OUT_OF_SERVICE</option>
                       </select>
                     </td>
                     <td className="py-3 px-4 text-right space-x-2">
@@ -385,7 +394,7 @@ export default function ManageSlots() {
                       ) : (
                         <button
                           onClick={() => startEdit(slot)}
-                          disabled={locked || slot.status === 'OCCUPIED'}
+                          disabled={locked || slot.status === "OCCUPIED"}
                           className="text-blue-600 hover:underline text-xs font-medium disabled:text-slate-400 disabled:no-underline cursor-pointer"
                         >
                           Edit
@@ -402,4 +411,3 @@ export default function ManageSlots() {
     </div>
   );
 }
-
