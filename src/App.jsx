@@ -1,23 +1,28 @@
+
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+
 import Layout from './components/Layout';
 import ProtectedRoute from './components/ProtectedRoute';
+
+import Login from './pages/Login';
+import Register from './pages/Register';
+
+import CustomerDashboard from './pages/customer/CustomerDashboard';
+import ParkingSlots from './pages/customer/ParkingSlots';
+
+import Booking from './pages/customer/Booking';
+import MyBookings from './pages/customer/MyBookings';
 
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
+
         {/* ================= PUBLIC ROUTES ================= */}
-        {/* feature/customer-module: replace placeholder with Login and add /register */}
-        <Route
-          path="/login"
-          element={
-            <div className="min-h-screen flex items-center justify-center bg-slate-100">
-              <p className="text-lg font-medium text-slate-700">
-                Login Page (To be added by Customer Module)
-              </p>
-            </div>
-          }
-        />
+
+        <Route path="/login" element={<Login />} />
+
+        <Route path="/register" element={<Register />} />
 
         <Route
           path="/unauthorized"
@@ -31,42 +36,81 @@ export default function App() {
         />
 
         {/* ================= PROTECTED ROUTES ================= */}
+
         <Route element={<ProtectedRoute />}>
           <Route element={<Layout />}>
-            <Route path="/" element={<Navigate to="/dashboard" replace />} />
+
+            <Route
+              path="/"
+              element={<Navigate to="/dashboard" replace />}
+            />
 
             <Route
               path="/dashboard"
-              element={<div className="text-slate-700">Dashboard Route Ready</div>}
+              element={
+                <div className="text-slate-700">
+                  Dashboard Route Ready
+                </div>
+              }
             />
 
-            {/* feature/parking-data: add Parking pages here */}
+            {/* Parking Module */}
+
             <Route
-              path="/parking"
-              element={<div className="text-slate-700">Parking Module Route Ready</div>}
-            />
+              path="/parking/:locationId/slots"
+              element={<ParkingSlots />}
+/>
 
-            {/* feature/customer-module: add Bookings and Profile pages here */}
+            {/* Customer Module */}
+
             <Route
               path="/bookings"
-              element={<div className="text-slate-700">Bookings Module Route Ready</div>}
-            />
-            <Route
-              path="/profile"
-              element={<div className="text-slate-700">Profile Route Ready</div>}
+              element={
+                <div className="text-slate-700">
+                  Bookings Module Route Ready
+                </div>
+              }
             />
 
-            {/* feature/admin-staff-module: ADMIN and STAFF only */}
+            <Route
+              path="/profile"
+              element={
+                <div className="text-slate-700">
+                  Profile Route Ready
+                </div>
+              }
+            />
+
+            <Route
+              path="/booking"
+             element={<Booking />}
+            />
+
+            <Route
+              path="/bookings"
+              element={<MyBookings />}
+            />
+
+            {/* Admin and Staff Module */}
+
             <Route element={<ProtectedRoute allowedRoles={['ADMIN', 'STAFF']} />}>
               <Route
                 path="/admin"
-                element={<div className="text-slate-700">Admin / Staff Module Route Ready</div>}
+                element={
+                  <div className="text-slate-700">
+                    Admin / Staff Module Route Ready
+                  </div>
+                }
               />
             </Route>
+
           </Route>
         </Route>
 
-        <Route path="*" element={<Navigate to="/dashboard" replace />} />
+        {/* ================= FALLBACK ================= */}
+
+        <Route path="*" element={<Navigate to="/login" replace />} />
+
       </Routes>
     </BrowserRouter>
   );
