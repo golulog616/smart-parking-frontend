@@ -1,8 +1,52 @@
+<<<<<<< HEAD
 
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 
+=======
+import { BrowserRouter, Routes, Route, Navigate, useNavigate } from 'react-router-dom';
+>>>>>>> 932cfce11a16666a01c4abe2d4254acf14f02241
 import Layout from './components/Layout';
 import ProtectedRoute from './components/ProtectedRoute';
+import AdminDashboard from './pages/admin/AdminDashboard';
+import ManageSlots from './pages/admin/ManageSlots';
+import StaffDashboard from './pages/staff/StaffDashboard';
+import VehicleEntryExit from './pages/staff/VehicleEntryExit';
+
+function QuickLoginDemo() {
+  const navigate = useNavigate();
+
+  const loginAs = (role, name, redirectPath) => {
+    localStorage.setItem('token', 'demo-jwt-token');
+    localStorage.setItem('role', role);
+    localStorage.setItem('userName', name);
+    navigate(redirectPath);
+  };
+
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-slate-100 p-4">
+      <div className="bg-white p-6 rounded-lg border border-slate-200 shadow-sm max-w-md w-full space-y-4 text-center">
+        <h1 className="text-xl font-bold text-slate-900">Smart Parking Login</h1>
+        <p className="text-sm text-slate-500">
+          Select a role to test Tahsin&apos;s Admin &amp; Staff Module:
+        </p>
+        <div className="flex flex-col gap-2.5">
+          <button
+            onClick={() => loginAs('ADMIN', 'Tahsin (Admin)', '/admin')}
+            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 rounded-md cursor-pointer transition"
+          >
+            Continue as ADMIN
+          </button>
+          <button
+            onClick={() => loginAs('STAFF', 'Tahsin (Staff)', '/staff')}
+            className="w-full bg-slate-800 hover:bg-slate-900 text-white font-medium py-2.5 rounded-md cursor-pointer transition"
+          >
+            Continue as STAFF
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 import Login from './pages/Login';
 import Register from './pages/Register';
@@ -17,12 +61,16 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
+<<<<<<< HEAD
 
         {/* ================= PUBLIC ROUTES ================= */}
 
         <Route path="/login" element={<Login />} />
 
         <Route path="/register" element={<Register />} />
+=======
+        <Route path="/login" element={<QuickLoginDemo />} />
+>>>>>>> 932cfce11a16666a01c4abe2d4254acf14f02241
 
         <Route
           path="/unauthorized"
@@ -35,6 +83,7 @@ export default function App() {
           }
         />
 
+<<<<<<< HEAD
         {/* ================= PROTECTED ROUTES ================= */}
 
         <Route element={<ProtectedRoute />}>
@@ -45,6 +94,11 @@ export default function App() {
               element={<Navigate to="/dashboard" replace />}
             />
 
+=======
+        <Route element={<ProtectedRoute />}>
+          <Route element={<Layout />}>
+            <Route path="/" element={<Navigate to="/dashboard" replace />} />
+>>>>>>> 932cfce11a16666a01c4abe2d4254acf14f02241
             <Route
               path="/dashboard"
               element={
@@ -53,6 +107,7 @@ export default function App() {
                 </div>
               }
             />
+<<<<<<< HEAD
 
             {/* Parking Module */}
 
@@ -63,6 +118,12 @@ export default function App() {
 
             {/* Customer Module */}
 
+=======
+            <Route
+              path="/parking"
+              element={<div className="text-slate-700">Parking Module Route Ready</div>}
+            />
+>>>>>>> 932cfce11a16666a01c4abe2d4254acf14f02241
             <Route
               path="/bookings"
               element={
@@ -72,6 +133,7 @@ export default function App() {
               }
             />
 
+<<<<<<< HEAD
             <Route
               path="/profile"
               element={
@@ -102,6 +164,16 @@ export default function App() {
                   </div>
                 }
               />
+=======
+            <Route element={<ProtectedRoute allowedRoles={['ADMIN']} />}>
+              <Route path="/admin" element={<AdminDashboard />} />
+              <Route path="/admin/slots" element={<ManageSlots />} />
+            </Route>
+
+            <Route element={<ProtectedRoute allowedRoles={['ADMIN', 'STAFF']} />}>
+              <Route path="/staff" element={<StaffDashboard />} />
+              <Route path="/staff/entry-exit" element={<VehicleEntryExit />} />
+>>>>>>> 932cfce11a16666a01c4abe2d4254acf14f02241
             </Route>
 
           </Route>
