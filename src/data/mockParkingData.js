@@ -302,3 +302,62 @@ export function resetDemoData() {
   localStorage.setItem(STORAGE_KEYS.SLOTS, JSON.stringify(initialSlots));
   localStorage.setItem(STORAGE_KEYS.BOOKINGS, JSON.stringify(initialBookings));
 }
+export function getBusinessAnalytics() {
+  const bookings = getBookings();
+  const slots = getSlots();
+
+  const liveRevenue = bookings.reduce((sum, b) => sum + (b.fee || 0), 0);
+  const totalRevenue = 48500 + liveRevenue;
+
+  const occupiedSlots = slots.filter(
+    (s) => s.status === "OCCUPIED" || s.status === "HELD",
+  ).length;
+  const occupancyRate =
+    slots.length > 0 ? Math.round((occupiedSlots / slots.length) * 100) : 0;
+
+  const monthlyRevenue = [
+    { month: "Jul", revenue: 6200, bookings: 18 },
+    { month: "Aug", revenue: 7400, bookings: 22 },
+    { month: "Sep", revenue: 6900, bookings: 20 },
+    { month: "Oct", revenue: 8500, bookings: 26 },
+    { month: "Nov", revenue: 9200, bookings: 29 },
+    { month: "Dec", revenue: 10300 + liveRevenue, bookings: 30 + bookings.length },
+  ];
+
+  const popularLocations = [
+    { name: "Phoenix Mall Parking", bookings: 48, revenue: 16800, share: 32 },
+    { name: "FC Road Central Plaza", bookings: 39, revenue: 13650, share: 26 },
+    { name: "Hinjewadi IT Park Lot A", bookings: 28, revenue: 7800, share: 19 },
+    { name: "Koregaon Park Lane 5", bookings: 21, revenue: 6900, share: 14 },
+    { name: "Pune Station West Deck", bookings: 14, revenue: 3350, share: 9 },
+  ];
+
+  const bookingTrends = [
+    { day: "Mon", count: 18 },
+    { day: "Tue", count: 21 },
+    { day: "Wed", count: 19 },
+    { day: "Thu", count: 24 },
+    { day: "Fri", count: 28 },
+    { day: "Sat", count: 35 },
+    { day: "Sun", count: 31 },
+  ];
+
+  const twoWheeler = 58;
+  const fourWheeler = 92;
+  const totalVehicles = twoWheeler + fourWheeler;
+
+  return {
+    totalRevenue,
+    totalBookings: bookings.length + 145,
+    occupancyRate,
+    monthlyRevenue,
+    popularLocations,
+    bookingTrends,
+    vehicleDistribution: {
+      twoWheeler,
+      fourWheeler,
+      twoWheelerPercent: Math.round((twoWheeler / totalVehicles) * 100),
+      fourWheelerPercent: Math.round((fourWheeler / totalVehicles) * 100),
+    },
+  };
+}
